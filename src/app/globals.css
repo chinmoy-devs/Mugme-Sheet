@@ -1,26 +1,154 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Tiptap Editor Styles */
+.prose-mirror-editor p.is-editor-empty:first-child::before {
+  color: #adb5bd;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+.prose-mirror-editor {
+  outline: none;
+}
+.prose-mirror-editor p {
+  margin-bottom: 1rem;
+}
+.prose-mirror-editor strong {
+  font-weight: 700;
+  color: #0f172a;
+}
+.prose-mirror-editor em {
+  font-style: italic;
+}
+.prose-mirror-editor ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+.prose-mirror-editor ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
 }
 
-@theme inline {
+:root {
+  --background: #f0f9ff;
+  --foreground: #0c4a6e;
+
+  /* Watercolor Teal-Gray (replaces Slate) */
+  --color-slate-50: #f4f8fa;
+  --color-slate-100: #e3f0f5;
+  --color-slate-200: #c2dfea;
+  --color-slate-300: #93c5d8;
+  --color-slate-400: #5ea4bd;
+  --color-slate-500: #4288a4;
+  --color-slate-600: #356d86;
+  --color-slate-700: #2d586d;
+  --color-slate-800: #284a5b;
+  --color-slate-900: #233e4d;
+
+  --color-white: #ffffff;
+
+  /* Vibrant Aqua/Cyan (replaces Indigo) */
+  --color-indigo-50: #f0fdfa;
+  --color-indigo-100: #ccfbf1;
+  --color-indigo-200: #99f6e4;
+  --color-indigo-400: #2dd4bf;
+  --color-indigo-500: #14b8a6;
+  --color-indigo-600: #0d9488;
+  --color-indigo-700: #0f766e;
+  --color-indigo-900: #134e4a;
+}
+
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Watercolor Teal-Gray (replaces Slate) */
+  --color-slate-50: var(--color-slate-50);
+  --color-slate-100: var(--color-slate-100);
+  --color-slate-200: var(--color-slate-200);
+  --color-slate-300: var(--color-slate-300);
+  --color-slate-400: var(--color-slate-400);
+  --color-slate-500: var(--color-slate-500);
+  --color-slate-600: var(--color-slate-600);
+  --color-slate-700: var(--color-slate-700);
+  --color-slate-800: var(--color-slate-800);
+  --color-slate-900: var(--color-slate-900);
+
+  --color-white: var(--color-white);
+
+  /* Vibrant Aqua/Cyan (replaces Indigo) */
+  --color-indigo-50: var(--color-indigo-50);
+  --color-indigo-100: var(--color-indigo-100);
+  --color-indigo-200: var(--color-indigo-200);
+  --color-indigo-400: var(--color-indigo-400);
+  --color-indigo-500: var(--color-indigo-500);
+  --color-indigo-600: var(--color-indigo-600);
+  --color-indigo-700: var(--color-indigo-700);
+  --color-indigo-900: var(--color-indigo-900);
+
+  /* Slightly scaled down typography */
+  --text-xs: 0.7rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8rem;
+  --text-sm--line-height: 1.15rem;
+  --text-base: 0.9rem;
+  --text-base--line-height: 1.4rem;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.125rem;
+  --text-xl--line-height: 1.6rem;
+  --text-2xl: 1.3rem;
+  --text-2xl--line-height: 1.75rem;
+  --text-3xl: 1.6rem;
+  --text-3xl--line-height: 2rem;
 }
 
 body {
-  background: var(--background);
+  background: radial-gradient(circle at top left, #c2dfea 0%, #e3f0f5 30%, #f4f8fa 60%, #ccfbf1 100%);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+html.dark {
+  --background: #02121e;
+  --foreground: #e3f0f5;
+  
+  /* Midnight Ocean */
+  --color-slate-50: #041d30;
+  --color-slate-100: #082840;
+  --color-slate-200: #0e3552;
+  --color-slate-300: #164669;
+  --color-slate-400: #215a82;
+  --color-slate-500: #32739c;
+  --color-slate-600: #4e91bd;
+  --color-slate-700: #7eb3d4;
+  --color-slate-800: #afd4e8;
+  --color-slate-900: #e3f0f5;
+  
+  --color-white: #041d30;
+  
+  /* Glowing cyans */
+  --color-indigo-50: #012a27;
+  --color-indigo-100: #02403b;
+  --color-indigo-200: #035e57;
+  --color-indigo-400: #088c83;
+  --color-indigo-500: #10b981;
+  --color-indigo-600: #34d399;
+  --color-indigo-700: #6ee7b7;
+  --color-indigo-900: #a7f3d0;
+  
+  color-scheme: dark;
+}
+
+
+
+html.dark body {
+  background: radial-gradient(circle at top left, #0e3552 0%, #082840 30%, #041d30 60%, #012a27 100%);
+  background-attachment: fixed;
 }
