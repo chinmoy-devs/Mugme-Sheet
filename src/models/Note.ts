@@ -6,6 +6,7 @@ export interface INote extends Document {
   content: string;
   icon: string;
   isPublic: boolean;
+  sharedWith: string[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -17,6 +18,7 @@ const NoteSchema = new Schema<INote>(
     content: { type: String, default: "" },
     icon: { type: String, default: "📄" },
     isPublic: { type: Boolean, default: false },
+    sharedWith: { type: [String], default: [] },
   },
   { timestamps: true }
 );
